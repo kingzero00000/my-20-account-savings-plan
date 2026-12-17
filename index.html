@@ -1,0 +1,363 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My 20 Account Collection & Savings Plan</title>
+
+<style>
+
+:root {
+
+  --navy:#101d35;
+
+  --gold:#d8ad55;
+
+  --cream:#f7f5ef;
+
+  --white:#ffffff;
+
+}
+
+* {box-sizing:border-box}
+
+body {
+
+  margin:0;
+
+  font-family:Arial,sans-serif;
+
+  background:var(--cream);
+
+  color:#202b3c;
+
+}
+
+header {
+
+  background:var(--navy);
+
+  color:white;
+
+  padding:35px 18px;
+
+  text-align:center;
+
+  border-bottom:5px solid var(--gold);
+
+}
+
+header h1 {margin:0;font-size:25px}
+
+header p {color:#e4c77f;margin-bottom:0}
+
+main {max-width:1050px;margin:auto;padding:22px 15px}
+
+.summary {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+
+  gap:12px;
+
+}
+
+.stat {
+
+  background:white;
+
+  padding:18px;
+
+  border-radius:12px;
+
+  border-top:4px solid var(--gold);
+
+  box-shadow:0 3px 12px #0000000d;
+
+}
+
+.stat small {color:#687386}
+
+.stat strong {display:block;font-size:22px;color:var(--navy);margin-top:8px}
+
+h2 {color:var(--navy);margin-top:30px}
+
+.controls {display:flex;gap:10px;margin:18px 0;flex-wrap:wrap}
+
+input,select {
+
+  padding:12px;border:1px solid #ccd2dc;border-radius:8px;
+
+  font-size:15px;background:white;
+
+}
+
+input {flex:1;min-width:180px}
+
+.accounts {
+
+  display:grid;
+
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+  gap:14px;
+
+}
+
+.account {
+
+  background:white;border-radius:12px;padding:18px;
+
+  border:1px solid #e5e1d7;box-shadow:0 3px 12px #0000000a;
+
+}
+
+.account h3 {margin:0 0 10px;color:var(--navy)}
+
+.account p {margin:7px 0;font-size:14px}
+
+.amount {font-size:21px;font-weight:bold;color:#a77b28}
+
+.details {
+
+  margin-top:12px;padding-top:10px;border-top:1px solid #eee;
+
+}
+
+.pending {color:#777;font-style:italic}
+
+button {
+
+  background:var(--navy);color:white;border:0;
+
+  border-radius:7px;padding:10px 14px;cursor:pointer;
+
+}
+
+button:hover {background:#263d61}
+
+footer {
+
+  text-align:center;padding:25px;background:var(--navy);
+
+  color:#e8d7ad;margin-top:35px;font-size:13px;
+
+}
+
+@media print {
+
+  .controls,button {display:none}
+
+  body {background:white}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+  <h1>MY 20 ACCOUNT</h1>
+
+  <h1>COLLECTION & SAVINGS PLAN</h1>
+
+  <p>2026–2027 | Building Towards Our $50,000 Goal</p>
+
+</header>
+
+<main>
+
+  <section class="summary">
+
+    <div class="stat">
+
+      <small>Combined Target</small>
+
+      <strong>$50,000</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <small>Target Per Account</small>
+
+      <strong>$2,500</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <small>Daily Collection</small>
+
+      <strong>$71</strong>
+
+    </div>
+
+    <div class="stat">
+
+      <small>Accounts Entered</small>
+
+      <strong>2 of 20</strong>
+
+    </div>
+
+  </section>
+
+  <h2>Account Overview</h2>
+
+  <p>Daily collection: $71 | Bonus: $375 where applicable | Deduction: 30%</p>
+
+  <div class="controls">
+
+    <input id="search" type="search" placeholder="Search account..." oninput="filterAccounts()">
+
+    <select id="status" onchange="filterAccounts()">
+
+      <option value="all">All accounts</option>
+
+      <option value="entered">Details entered</option>
+
+      <option value="pending">Awaiting details</option>
+
+    </select>
+
+    <button onclick="window.print()">Print / Save PDF</button>
+
+  </div>
+
+  <section class="accounts" id="accounts"></section>
+
+</main>
+
+<footer>
+
+  MY 20 ACCOUNT COLLECTION & SAVINGS PLAN · 2026–2027
+
+</footer>
+
+<script>
+
+const accounts = [
+
+{
+
+ number:1, status:"entered",
+
+ period:"29 November 2026 – 28 January 2027",
+
+ daily:"$71 × 45 = $3,195",
+
+ balance:"$427",
+
+ total:"$3,622",
+
+ deduction:"$1,086.60",
+
+ net:"$2,535.40",
+
+ result:"$35.40 above target"
+
+},
+
+{
+
+ number:2, status:"entered",
+
+ period:"4 February – 4 March 2027",
+
+ daily:"$71 × 21 = $1,491",
+
+ balance:"Not provided",
+
+ total:"$1,491",
+
+ deduction:"$447.30",
+
+ net:"$1,043.70",
+
+ result:"$1,456.30 below target"
+
+},
+
+...Array.from({length:18},(_,i)=>({
+
+ number:i+3,status:"pending"
+
+}))
+
+];
+
+function filterAccounts() {
+
+ const query=document.getElementById("search").value.toLowerCase();
+
+ const status=document.getElementById("status").value;
+
+ const filtered=accounts.filter(a=>
+
+   (`account ${a.number}`).includes(query) &&
+
+   (status==="all" || a.status===status)
+
+ );
+
+ document.getElementById("accounts").innerHTML=filtered.map(a=>{
+
+   if(a.status==="pending") return `
+
+    <article class="account">
+
+      <h3>Account ${a.number}</h3>
+
+      <p class="pending">Awaiting account details</p>
+
+    </article>`;
+
+   return `
+
+    <article class="account">
+
+      <h3>Account ${a.number}</h3>
+
+      <p><b>Period:</b><br>${a.period}</p>
+
+      <div class="details">
+
+        <p>Collection: ${a.daily}</p>
+
+        <p>Available balance: ${a.balance}</p>
+
+        <p>Total: <b>${a.total}</b></p>
+
+        <p>30% deduction: ${a.deduction}</p>
+
+        <p class="amount">Net: ${a.net}</p>
+
+        <p><b>${a.result}</b></p>
+
+      </div>
+
+    </article>`;
+
+ }).join("");
+
+}
+
+filterAccounts();
+
+</script>
+
+</body>
+
+</html>
